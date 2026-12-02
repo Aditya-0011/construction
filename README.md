@@ -26,6 +26,8 @@ This section explains the technologies and physical layout of the construction p
 
 - `public/`: Static assets
 - `src/main.ts`: Reads the query parameters
+- `src/env.ts`: Validates the environment at runtime
+- `env.config.ts`: Required environment variables and their check, shared by `src/env.ts` and `vite.config.ts`
 - `src/index.css`: Tailwind entrypoint, font and accent colours
 - `index.html`: The page itself
 - `package.json`: Dependencies and scripts
@@ -34,7 +36,15 @@ This section explains the technologies and physical layout of the construction p
 
 ## Getting started
 
-This section explains how to run the construction page locally. It needs no environment variables.
+This section explains how to run the construction page locally.
+
+### Configuration
+
+Set these variables in your `.env` file (see `.env.sample`). The build fails if one is missing or is not an absolute http(s) URL; the dev server only warns.
+
+| Variable        | Description                                         | Required |
+| :-------------- | :-------------------------------------------------- | :------: |
+| `VITE_HOME_URL` | Where the "Back to" link points, e.g. the main site | **Yes**  |
 
 ### Prerequisites
 

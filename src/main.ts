@@ -1,5 +1,7 @@
 import "./index.css";
 
+import { ENV_ERRORS, HOME_URL } from "./env";
+
 const MAX_NAME_LENGTH = 30;
 
 const root = document.documentElement;
@@ -19,7 +21,19 @@ function setText(id: string, text: string) {
   if (element) element.textContent = text;
 }
 
+function setHomeLink() {
+  const link = document.getElementById("home");
+  if (!link) return;
+  if (ENV_ERRORS.length > 0) {
+    link.remove();
+    return;
+  }
+  link.setAttribute("href", HOME_URL);
+  setText("home-label", `Back to ${new URL(HOME_URL).host}`);
+}
+
 try {
+  setHomeLink();
   const project = readName();
   const maintenance =
     params.get("maintenance")?.trim().toLowerCase() === "true";
