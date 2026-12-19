@@ -74,6 +74,7 @@ bun run dev
 ### Lint and type-check
 
 ```bash
+bun run lint
 bun run typecheck
 ```
 

@@ -1,0 +1,12 @@
+[fmt]
+sortTailwindcss = { functions = [] }
+
+[lint]
+maxWarnings = 0
+
+[lint.rules]
+"@typescript-eslint/no-require-imports" = "error"
+"@typescript-eslint/no-unused-expressions" = [
+  "error",
+  { allowShortCircuit = false, allowTernary = false },
+]
